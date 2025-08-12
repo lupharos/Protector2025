@@ -1,0 +1,561 @@
+/* ==== Forcepoint Theme ==== */
+:root {
+  /* Brand */
+  --brand: #002856;       /* Lacivert (topbar) */
+  --brand-700: #001d3d;   /* Lacivert hover */
+  --accent: #00BFA5;      /* Turkuaz (primary buttons) */
+  --accent-700: #009688;  /* Turkuaz hover */
+
+  /* UI */
+  --ink: #1f2937;         /* Ana metin */
+  --muted: #6b7280;       /* İkincil metin */
+  --bg: #F4F6F8;          /* Sayfa arka plan */
+  --card: #ffffff;        /* Kart/Panel arka planı */
+  --border: #e5e7eb;      /* Kenarlıklar */
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ==== Page Shell ==== */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+h1 {
+  text-align: center;
+  margin: 28px 0 10px;
+  color: var(--brand);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+/* ==== Topbar (Forcepoint lacivert) ==== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--brand);
+  color: #fff;
+  border-bottom: none;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.18);
+  font-size: 18px;
+}
+.brand-text .brand-title {
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+}
+.brand-text .brand-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+  margin-top: 2px;
+}
+.topbar-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.endpoint {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.15);
+  font-size: 13px;
+  color: #fff;
+}
+.endpoint-label { color: rgba(255,255,255,0.9); }
+.endpoint-value { font-weight: 700; color: #fff; }
+
+/* ==== Buttons ==== */
+.btn {
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+}
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn.primary:hover { background: var(--accent-700); }
+.btn.outline {
+  background: transparent;
+  border-color: rgba(255,255,255,0.7);
+  color: #fff;
+}
+.btn.outline:hover { background: rgba(255,255,255,0.1); }
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+.btn.ghost:hover { background: #f2f4f7; }
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  color: #111827;
+  font-size: 18px;
+  line-height: 1;
+}
+.icon-btn:hover { background: #f6f7f9; }
+.icon-btn.close { border-radius: 10px; }
+
+/* ==== Settings Panel ==== */
+.settings-panel {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  background: rgba(2,6,23,0.4);
+  padding-top: 80px;
+  z-index: 60;
+}
+.settings-panel.open { display: flex; }
+
+.settings-card {
+  width: 560px;
+  max-width: calc(100% - 32px);
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.22);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.settings-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 800;
+}
+.settings-form {
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  gap: 16px;
+  padding: 16px;
+}
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.form-field input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.form-field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,191,165,0.18);
+}
+/* full width row in settings grid */
+.settings-form .fullrow {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn.secondary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn.secondary:hover { background: var(--accent-700); }
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.status-badge.ok {
+  background: rgba(0,191,165,0.12);
+  color: var(--accent);
+  border: 1px solid rgba(0,191,165,0.4);
+}
+.status-badge.fail {
+  background: #fdecec;
+  color: #b42318;
+  border: 1px solid #f5c2c0;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ==== Chat Area ==== */
+.chat-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px 0 0;
+}
+.chat-panel {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+  max-width: 520px;
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+}
+.chat-panel h2 {
+  margin: 0 0 12px;
+  color: var(--brand);
+  font-size: 16px;
+  font-weight: 800;
+}
+.chat-box {
+  flex-grow: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  background-color: #fafbfd;
+  overflow-y: auto;
+  height: 260px;
+  margin-bottom: 14px;
+  white-space: pre-line;
+}
+.message {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: 80%;
+  word-wrap: break-word;
+  font-size: 14px;
+}
+.message.me {
+  background-color: #e6f7f4; /* turkuazın çok açık tonu */
+  text-align: right;
+  margin-left: auto;
+  border: 1px solid rgba(0,191,165,0.25);
+}
+.message.them {
+  background-color: #f0f3f7;
+  text-align: left;
+  border: 1px solid #e5e7eb;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.input-group input[type="text"] {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.input-group input[type="text"]:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0,191,165,0.18);
+}
+.input-group input[type="file"] { display: none; }
+
+.file-name {
+  font-size: 12px;
+  color: #111827;
+  margin-left: 6px;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+button {
+  padding: 10px 14px;
+  background-color: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+button:hover { background-color: var(--accent-700); }
+
+/* ==== DLP Result ==== */
+.dlp-result {
+  background-color: var(--card);
+  margin: 24px auto 0;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  max-width: 1200px;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: pre-wrap;
+  border: 1px solid var(--border);
+}
+.dlp-result h3 {
+  margin: 0 0 8px;
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dlp-result h3::before { content: "🔍"; }
+textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 8px;
+  font-family: monospace;
+  white-space: pre-wrap;
+}
+.msg-input {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: 14px/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  white-space: pre-wrap;   /* \n ve çoklu boşluklar korunsun */
+}
+.msg-input:focus { border-color: #2980b9; outline: none; }
+
+
+/* ==== Responsive ==== */
+@media (max-width: 600px) {
+  .settings-form { grid-template-columns: 1fr; }
+  .endpoint { display: none; }
+  h1 { font-size: 22px; }
+}
+
+/* ==== Tabs ==== */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: center;
+}
+
+.tab-btn:hover {
+  background: #f2f4f7;
+  border-color: var(--accent);
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ==== Email Form ==== */
+.email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.email-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.email-form label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.email-form input,
+.email-form textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+}
+
+.email-form input:focus,
+.email-form textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0,191,165,0.18);
+}
+
+.custom-upload {
+  background-color: #6a1b9a; /* mor ton */
+  color: #fff !important; /* yazıyı beyaz yapar */
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.custom-upload:hover {
+  background-color: #4a148c;
+}
+
+.custom-upload input[type="file"] {
+  display: none;
+}
+
+.file-name {
+  margin-left: 10px;
+  font-size: 13px;
+  color: #555;
+}
+/* ==== Advanced Settings Görünürlük İyileştirme ==== */
+.settings-card {
+  background: #ffffff; /* Beyaz panel */
+}
+
+.settings-card .form-field label {
+  color: var(--brand);  /* Lacivert, topbar ile uyumlu */
+  font-weight: 600;     /* Daha belirgin */
+}
+
+.settings-card .form-field input {
+  background: #fdfdfd;  /* Hafif açık beyaz */
+  border-color: var(--border);
+  color: var(--ink);    /* Ana metin rengi */
+}
+
+.settings-card .form-field input:focus {
+  border-color: var(--accent); /* Turkuaz border */
+  box-shadow: 0 0 0 3px rgba(0,191,165,0.18);
+}
+/* ==== Fix: Outline button görünürlüğü (light background) ==== */
+.page .btn.outline {
+  background: #fff;
+  color: var(--brand);
+  border-color: var(--border);
+}
+.page .btn.outline:hover {
+  background: #f7fafc;
+  border-color: var(--accent);
+  color: var(--accent-700);
+}
+
+/* Topbar içindeki outline butonu aynı kalsın */
+.topbar .btn.outline {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255,255,255,0.7);
+}
+.topbar .btn.outline:hover { background: rgba(255,255,255,0.1); }
+
+/* ==== Fix: CASB Advanced panel (.card) görünürlük ==== */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+}
+
+/* Advanced panel form alanları */
+.card label {
+  display: block;
+  font-size: 13px;
+  color: var(--brand);     /* Lacivert */
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.card input,
+.card select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+}
+.card input:focus,
+.card select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,191,165,0.18);
+}
+
+/* Save Advanced butonu için küçük vurgu */
+.card .btn.secondary {
+  background: var(--accent);
+  color: #fff;
+}
+.card .btn.secondary:hover { background: var(--accent-700); }
